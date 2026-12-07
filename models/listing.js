@@ -8,9 +8,15 @@ const listingSchema = new Schema({
     },
     description:String,
     image:{ 
-        type:String,
-        default:"https://unsplash.com/photos/brick-building-decorated-for-christmas-QNN8GbNt8Js",
-        set:(v)=>v===""? "https://unsplash.com/photos/brick-building-decorated-for-christmas-QNN8GbNt8Js": v,
+        filename: {
+            type: String,
+            default: "listingimage",
+        },
+        url: {
+            type: String,
+            default: "https://unsplash.com/photos/brick-building-decorated-for-christmas-QNN8GbNt8Js",
+            set: (v) => v === "" ? "https://unsplash.com/photos/brick-building-decorated-for-christmas-QNN8GbNt8Js" : v,
+        },
     },
     price:Number,
     location:String,

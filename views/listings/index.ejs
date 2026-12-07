@@ -1,0 +1,14 @@
+<% layout("layouts/boilerplate") %>
+<body>
+    <h3>all listings</h3>
+    <form action="/listings/new" method="GET">
+        <button>Create a new listing</button>
+    </form>
+    <ul>
+        <%for(let listing of allListings){%>
+            <%# get /listings/:id(show) specific listing data %>
+        <li><a href="/listings/<%=listing._id%>"><%=listing.title%></a></li> 
+    <%}%>
+    </ul>
+    
+</body>
